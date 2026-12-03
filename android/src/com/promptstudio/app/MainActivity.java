@@ -1,4 +1,4 @@
-package com.yg.pw;
+package com.promptstudio.app;
 
 import android.app.Activity;
 import android.content.ClipData;
@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
         setup.setPadding(dp(24), dp(48), dp(24), dp(24));
 
         TextView title = new TextView(this);
-        title.setText("提示词工坊");
+        title.setText("prompt-studio");
         title.setTextColor(COLOR_TXT);
         title.setTextSize(24);
         title.setTypeface(null, 1);

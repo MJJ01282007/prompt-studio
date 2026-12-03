@@ -8,8 +8,8 @@ CFG_FILE = os.path.join(BASE_DIR, 'config.json')
 DEFAULT_CFG = {
     "api_key": "",
     "base_url": "https://api.deepseek.com/v1",
-    "model_pro": "deepseek-v4-pro",
-    "model_flash": "deepseek-flash",
+    "model_pro": "deepseek-chat",
+    "model_flash": "deepseek-chat",
     "port": 8000,
     "temperature": 0.75,
     "max_tokens": 8000,

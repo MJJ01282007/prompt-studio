@@ -43,7 +43,7 @@ Step 'aapt2 link' {
 
 Write-Host "==> javac" -ForegroundColor Cyan
 $srcs = @()
-$srcs += (Join-Path $build 'gen\com\yg\pw\R.java')
+$srcs += (Join-Path $build 'gen\com\promptstudio\app\R.java')
 $srcs += (Get-ChildItem -Path 'src' -Recurse -Filter *.java | ForEach-Object { $_.FullName })
 $argFile = Join-Path $build 'javac.args'
 ($srcs | ForEach-Object { '"' + ($_ -replace '\\','\\') + '"' }) | Set-Content -Path $argFile -Encoding ASCII
@@ -74,17 +74,17 @@ if (-not (Test-Path $ks)) {
     Write-Host "==> keytool (create debug keystore)" -ForegroundColor Cyan
     & $KEYTOOL -genkeypair -v -keystore $ks -storepass android -keypass android `
         -alias pwkey -keyalg RSA -keysize 2048 -validity 10950 `
-        -dname "CN=Prompt Workshop, OU=YG, O=YG, L=Local, ST=Local, C=CN" | Out-Null
+        -dname "CN=prompt-studio, OU=prompt-studio, O=prompt-studio, L=Local, ST=Local, C=CN" | Out-Null
 }
 
 Step 'apksigner' {
     & (Join-Path $BT 'apksigner.bat') sign `
         --ks $ks --ks-pass pass:android --key-pass pass:android --ks-key-alias pwkey `
-        --out (Join-Path $here '提示词工坊.apk') (Join-Path $build 'aligned.apk')
+        --out (Join-Path $here 'prompt-studio.apk') (Join-Path $build 'aligned.apk')
 }
 
 Write-Host "==> verify" -ForegroundColor Cyan
-& (Join-Path $BT 'apksigner.bat') verify --print-certs (Join-Path $here '提示词工坊.apk')
+& (Join-Path $BT 'apksigner.bat') verify --print-certs (Join-Path $here 'prompt-studio.apk')
 
-$f = Get-Item (Join-Path $here '提示词工坊.apk')
+$f = Get-Item (Join-Path $here 'prompt-studio.apk')
 Write-Host ("BUILD OK -> {0}  {1:N1} MB" -f $f.FullName, ($f.Length/1MB)) -ForegroundColor Green

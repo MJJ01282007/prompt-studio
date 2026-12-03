@@ -1,7 +1,7 @@
 {
-  "name": "提示词工坊",
-  "short_name": "工坊",
-  "description": "短剧视觉资产与提示词生成工作台",
+  "name": "prompt-studio · 提示词流水线工坊",
+  "short_name": "prompt-studio",
+  "description": "把长文本拆成可执行提示词的本地流水线工作台",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

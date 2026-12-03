@@ -109,9 +109,9 @@ function newProjectDialog() {
   modal(`
     <div class="h1">新建项目</div>
     <div class="varsbox">
-      <div><label class="vlabel">项目名（剧名）</label><input id="pd_name" placeholder="例：重生之我在都市当刀神"></div>
+      <div><label class="vlabel">项目名</label><input id="pd_name" placeholder="例：示例项目"></div>
       <div class="row">
-        <div class="grow"><label class="vlabel">客户/剧组（可空）</label><input id="pd_client" placeholder="选填"></div>
+        <div class="grow"><label class="vlabel">来源 / 团队（可空）</label><input id="pd_client" placeholder="选填"></div>
         <div class="grow"><label class="vlabel">画幅</label>
           <select id="pd_ratio"><option>9:16</option><option>16:9</option><option>1:1</option><option>3:4</option><option>4:3</option></select></div>
       </div>

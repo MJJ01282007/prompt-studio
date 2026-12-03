@@ -4,7 +4,7 @@
 TEMPLATES = [
 # ============ 提取类 ============
 dict(key="char_extract", title="角色提取（全员视觉设定）", category="① 提取", output="json",
-     vars="剧本,集数,已有资产", sort=10, body="""【角色】你是短剧视觉资产拆解师。只输出 JSON，不输出任何解释文字。
+     vars="剧本,集数,已有资产", sort=10, body="""【角色】你是剧本视觉资产拆解师。只输出 JSON，不输出任何解释文字。
 
 【输入】
 剧本 = {{剧本}}
@@ -50,7 +50,7 @@ X4 禁止在 desc_zh 里混入"她是一个善良的女孩"这类性格叙述，
 【自检】输出前逐条核对 R1–R10、X1–X4，任一不满足就重写，不要解释。"""),
 
 dict(key="scene_extract", title="场景提取（空镜头模式）", category="① 提取", output="json",
-     vars="剧本,集数,已有资产", sort=11, body="""【角色】你是短剧场景拆解师。只输出 JSON。
+     vars="剧本,集数,已有资产", sort=11, body="""【角色】你是剧本场景拆解师。只输出 JSON。
 
 【输入】剧本={{剧本}} 集数={{集数}} 全片风格={{风格}} 已有场景={{已有资产}}
 
@@ -85,7 +85,7 @@ X3 禁止只写"一个房间"这种无信息量描述。
 【自检】核对 R1–R8、X1–X3。"""),
 
 dict(key="prop_extract", title="道具/生物提取（静物特写）", category="① 提取", output="json",
-     vars="剧本,推文文案,故事情节,集数,已有资产", sort=12, body="""【角色】你是短剧关键道具拆解师。只输出 JSON。
+     vars="剧本,推文文案,故事情节,集数,已有资产", sort=12, body="""【角色】你是剧本道具拆解师。只输出 JSON。
 
 【输入】剧本={{剧本}} 推文文案={{推文文案}} 故事情节={{故事情节}} 集数={{集数}} 全片风格={{风格}} 已有道具={{已有资产}}
 
@@ -121,7 +121,7 @@ R9 控制在 120 字内。
 【自检】核对 R1–R9、X1–X3。"""),
 
 dict(key="fx_extract", title="特效/氛围提取", category="① 提取", output="json",
-     vars="剧本,集数", sort=13, body="""【角色】你是短剧特效师。只输出 JSON。
+     vars="剧本,集数", sort=13, body="""【角色】你是影视特效师。只输出 JSON。
 
 【输入】剧本={{剧本}} 集数={{集数}} 全片风格={{风格}}
 
@@ -147,8 +147,8 @@ dict(key="fx_extract", title="特效/氛围提取", category="① 提取", outpu
  "ratio":"{{比例}}"
 }]}"""),
 
-# ============ 点众 12 步 ============
-dict(key="pc01", title="点众 01 · 全集资产盘点", category="② 点众12步", output="json",
+# ============ 拆解 12 步 ============
+dict(key="pc01", title="拆解 01 · 全集资产盘点", category="② 拆解12步", output="json",
      vars="剧本", sort=20, body="""【角色】你是剧本资产盘点师。只输出 JSON。
 
 【输入】剧本={{剧本}}
@@ -167,7 +167,7 @@ dict(key="pc01", title="点众 01 · 全集资产盘点", category="② 点众12
   "recurring":{"scene":[],"char":[],"prop":[]},
   "unique":{"scene":[],"char":[],"prop":[]}}]}"""),
 
-dict(key="pc02", title="点众 02 · 总表生成", category="② 点众12步", output="json",
+dict(key="pc02", title="拆解 02 · 总表生成", category="② 拆解12步", output="json",
      vars="上一步结果", sort=21, body="""【角色】你是剧本资产盘点师。只输出 JSON。
 
 【输入】盘点结果={{上一步结果}}
@@ -179,7 +179,7 @@ dict(key="pc02", title="点众 02 · 总表生成", category="② 点众12步", 
 
 【输出】{"rows":[{"name":"","category":"","episodes":[]}]}"""),
 
-dict(key="pc03", title="点众 03 · 场景容量与站位", category="② 点众12步", output="json",
+dict(key="pc03", title="拆解 03 · 场景容量与站位", category="② 拆解12步", output="json",
      vars="场景与剧本", sort=22, body="""【角色】你是空间设计指导。只输出 JSON。
 
 【输入】场景与剧本={{场景与剧本}}
@@ -189,7 +189,7 @@ dict(key="pc03", title="点众 03 · 场景容量与站位", category="② 点�
 
 【输出】{"rows":[{"scene":"","max_people":0,"positions":"","perspective":"","camera_angle":"","depth":"","layers":""}]}"""),
 
-dict(key="pc04", title="点众 04 · 全场景穷举", category="② 点众12步", output="json",
+dict(key="pc04", title="拆解 04 · 全场景穷举", category="② 拆解12步", output="json",
      vars="剧本", sort=23, body="""【角色】你是剧本场景盘点师。只输出 JSON。
 
 【输入】剧本={{剧本}}
@@ -199,7 +199,7 @@ dict(key="pc04", title="点众 04 · 全场景穷举", category="② 点众12步
 
 【输出】{"rows":[{"scene":"","first_episode":0,"times":0,"recurring":true,"indoor":true}]}"""),
 
-dict(key="pc05", title="点众 05 · 日夜与状态变化", category="② 点众12步", output="json",
+dict(key="pc05", title="拆解 05 · 日夜与状态变化", category="② 拆解12步", output="json",
      vars="场景清单", sort=24, body="""【角色】你是场景设计指导。只输出 JSON。
 
 【输入】场景清单={{场景清单}}
@@ -209,7 +209,7 @@ dict(key="pc05", title="点众 05 · 日夜与状态变化", category="② 点�
 
 【输出】{"rows":[{"scene":"","day":"","night":"","weather":""}]}"""),
 
-dict(key="pc06", title="点众 06 · 角色跨期变化", category="② 点众12步", output="json",
+dict(key="pc06", title="拆解 06 · 角色跨期变化", category="② 拆解12步", output="json",
      vars="剧本,角色清单", sort=25, body="""【角色】你是人物造型指导。只输出 JSON。
 
 【输入】剧本={{剧本}} 角色清单={{角色清单}}
@@ -219,7 +219,7 @@ dict(key="pc06", title="点众 06 · 角色跨期变化", category="② 点众12
 
 【输出】{"rows":[{"char":"","looks":[{"look":"A","episodes":[1,2],"hair":"","outfit":"","identity":"","body":""}]}]}"""),
 
-dict(key="pc07", title="点众 07 · 配色公式", category="② 点众12步", output="json",
+dict(key="pc07", title="拆解 07 · 配色公式", category="② 拆解12步", output="json",
      vars="角色清单", sort=26, body="""【角色】你是人物色彩设计。只输出 JSON。
 
 【输入】角色清单={{角色清单}} 全片风格={{风格}}
@@ -233,7 +233,7 @@ dict(key="pc07", title="点众 07 · 配色公式", category="② 点众12步", 
 
 【输出】{"rows":[{"char":"","hair":"","eye":"","outfit":"","method":"同色系/互补色","reason":""}]}"""),
 
-dict(key="pc08", title="点众 08 · 发色重构", category="② 点众12步", output="json",
+dict(key="pc08", title="拆解 08 · 发色重构", category="② 拆解12步", output="json",
      vars="角色清单", sort=27, body="""【角色】你是人物色彩设计。只输出 JSON。
 
 【输入】角色清单={{角色清单}}
@@ -243,7 +243,7 @@ dict(key="pc08", title="点众 08 · 发色重构", category="② 点众12步", 
 
 【输出】{"rows":[{"char":"","old":"","new":"","gradient":"","reason":""}]}"""),
 
-dict(key="pc09", title="点众 09 · 全员描述词输出", category="② 点众12步", output="json",
+dict(key="pc09", title="拆解 09 · 全员描述词输出", category="② 拆解12步", output="json",
      vars="角色清单,配色方案", sort=28, body="""【角色】你是文生图提示词工程师。只输出 JSON。
 
 【输入】角色清单={{角色清单}} 配色方案={{配色方案}}
@@ -263,7 +263,7 @@ dict(key="pc09", title="点众 09 · 全员描述词输出", category="② 点�
 
 【输出】{"assets":[{"name":"","type":"char","desc_zh":"","negative":"","style_lock":"{{风格}}","ratio":"{{比例}}"}]}"""),
 
-dict(key="pc10", title="点众 10 · 特征强化（举一反三）", category="② 点众12步", output="json",
+dict(key="pc10", title="拆解 10 · 特征强化（举一反三）", category="② 拆解12步", output="json",
      vars="角色清单", sort=29, body="""【角色】你是人物设定师。只输出 JSON。
 
 【输入】角色清单={{角色清单}}
@@ -274,7 +274,7 @@ dict(key="pc10", title="点众 10 · 特征强化（举一反三）", category="
 
 【输出】{"rows":[{"char":"","feature":"","why":""}]}"""),
 
-dict(key="pc11", title="点众 11 · 三视图一致性锚点", category="② 点众12步", output="json",
+dict(key="pc11", title="拆解 11 · 三视图一致性锚点", category="② 拆解12步", output="json",
      vars="角色描述", sort=30, body="""【角色】你是角色一致性工程师。只输出 JSON。
 
 【输入】角色描述={{角色描述}} 全片风格={{风格}}
@@ -290,8 +290,8 @@ dict(key="pc11", title="点众 11 · 三视图一致性锚点", category="② �
  "views":{"front":"","side":"","back":""},
  "lock":{"negative":"","style":"{{风格}}","ratio":"{{比例}}"}}]}"""),
 
-dict(key="pc12", title="点众 12 · 全片校验报告", category="② 点众12步", output="text",
-     vars="全部产出", sort=31, body="""【角色】你是短剧视觉质检员。输出 Markdown 报告。
+dict(key="pc12", title="拆解 12 · 全片校验报告", category="② 拆解12步", output="text",
+     vars="全部产出", sort=31, body="""【角色】你是视觉质检员。输出 Markdown 报告。
 
 【输入】全部产出={{全部产出}}
 
@@ -311,7 +311,7 @@ dict(key="pc12", title="点众 12 · 全片校验报告", category="② 点众12
 
 # ============ 设计与生成 ============
 dict(key="shot_split", title="M5 · 分镜拆分", category="③ 分镜视频", output="json",
-     vars="剧本,场景描述,在场角色,本场时长", sort=40, body="""【角色】你是短剧分镜师。只输出 JSON。
+     vars="剧本,场景描述,在场角色,本场时长", sort=40, body="""【角色】你是分镜师。只输出 JSON。
 
 【输入】
 剧本全文={{剧本}}
@@ -320,7 +320,7 @@ dict(key="shot_split", title="M5 · 分镜拆分", category="③ 分镜视频", 
 本场时长={{本场时长}}秒（为空默认 30 秒）
 全片风格={{风格}}
 
-【任务】把这场戏拆成镜头序列，每镜一个可独立喂给即梦的提示词。
+【任务】把这场戏拆成镜头序列，每镜一个可独立喂给图生视频工具的提示词。
 
 【硬规则】
 R0 若"指定场景"为空：直接从剧本里挑信息量最大的一场戏来分镜，并在 JSON 顶层用 "scene_from_script" 字段注明你选了哪一段开头 20 字。禁止凭空编造剧本里没有的场景、人物、地点。
@@ -338,12 +338,12 @@ R7 画面内容只写看得见的，不写"他感到很愤怒"，写"指节发�
 {"shots":[{"no":1,"shot_size":"全景","angle":"俯拍","lens":"24mm广角","move":"缓慢推进",
 "dur":3,"desc":"","audio":""}]}"""),
 
-dict(key="video_prompt", title="M6 · 即梦视频提示词", category="③ 分镜视频", output="json",
-     vars="首帧描述,尾帧描述,时长,情绪", sort=41, body="""【角色】你是即梦视频提示词工程师。只输出 JSON。
+dict(key="video_prompt", title="M6 · 图生视频提示词", category="③ 分镜视频", output="json",
+     vars="首帧描述,尾帧描述,时长,情绪", sort=41, body="""【角色】你是图生视频提示词工程师。只输出 JSON。
 
 【输入】首帧描述={{首帧描述}} 尾帧描述={{尾帧描述}} 时长={{时长}}秒 情绪={{情绪}} 全片风格={{风格}}
 
-【任务】输出一段可直接贴进即梦"图生视频"的中文提示词。
+【任务】输出一段可直接贴进图生视频工具"图生视频"的中文提示词。
 
 【结构】[主体与动作] + [运镜] + [环境动态] + [光影变化] + [氛围] + [时长与节奏]
 
@@ -383,7 +383,7 @@ dict(key="style_lock", title="M10 · 风格锁定前缀", category="③ 分镜�
 按以上格式，为"{{风格}}"输出一段。"""),
 
 dict(key="copywriting", title="M11 · 推文文案层", category="④ 文案", output="text",
-     vars="剧情", sort=50, body="""【角色】你是短剧投流文案。
+     vars="剧情", sort=50, body="""【角色】你是内容投放文案。
 
 【输入】剧情={{剧情}}
 
@@ -411,7 +411,7 @@ dict(key="refine", title="通用 · 提示词精修", category="⑤ 工具", out
 5 保留风格锁定前缀不动。"""),
 
 dict(key="expand", title="通用 · 从一句话扩写", category="⑤ 工具", output="text",
-     vars="一句话", sort=61, body="""【任务】把下面这句需求扩展成一段完整的、可直接喂给即梦的提示词。
+     vars="一句话", sort=61, body="""【任务】把下面这句需求扩展成一段完整的、可直接喂给图生视频工具的提示词。
 
 需求：{{一句话}}
 全片风格：{{风格}}

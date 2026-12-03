@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""提示词工坊 · 服务端
+"""prompt-studio · 提示词流水线工坊 服务端
 局域网内电脑跑服务，手机连同一 WiFi 用浏览器打开即可，数据只有一份。
 """
 import base64
@@ -224,7 +224,7 @@ def api_run(body):
 
 
 class H(BaseHTTPRequestHandler):
-    server_version = 'PromptWorkshop/1.0'
+    server_version = 'PromptStudio/1.0'
     protocol_version = 'HTTP/1.1'
 
     def log_message(self, fmt, *args):
@@ -398,7 +398,7 @@ def main():
     srv.daemon_threads = True
     ips = lan_ips()
     print('=' * 52)
-    print(f'  提示词工坊 已启动   模板导入 {n} 条')
+    print(f'  prompt-studio · 提示词流水线工坊 已启动   模板导入 {n} 条')
     print(f'  电脑： http://127.0.0.1:{port}')
     for ip in ips:
         print(f'  手机： http://{ip}:{port}   (同一 WiFi)')
