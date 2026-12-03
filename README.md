@@ -151,6 +151,18 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 - 服务默认监听 `0.0.0.0`，方便手机连；只想本机用就把 `app.py` 的 `main()` 里 `ThreadingHTTPServer(('0.0.0.0', port), H)` 改成 `127.0.0.1`。
 - 备份 = 复制 `workshop.db` 一个文件；换电脑 = 拷整个目录 + 装好 Python。
 
+## 相关项目
+
+同系列的独立小工具，每个都能单独用：
+
+| 项目 | 干什么 |
+| --- | --- |
+| [prompt-lint](https://github.com/MJJ01282007/prompt-lint) | 提示词规则体检：风格冲突、要素缺失、否定堆叠、占位符 |
+| [prompt-qa](https://github.com/MJJ01282007/prompt-qa) | 提示词可执行性检查：矛盾、说明性文字、重复词、超长句 |
+| [doc-text-kit](https://github.com/MJJ01282007/doc-text-kit) | PDF/图片取字：文本层解析 + Windows OCR + 清洗 + 批量 |
+
+本项目的定位：把长文本拆成结构化提示词（Flask + PWA + 安卓壳）。
+
 ## License
 
 MIT
