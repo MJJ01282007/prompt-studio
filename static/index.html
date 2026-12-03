@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0d12">
+<title>提示词工坊</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand" id="brandHome">
+    <svg viewBox="0 0 24 24" class="logo" aria-hidden="true">
+      <path d="M4 6h16M4 12h10M4 18h7" />
+      <circle cx="18" cy="15" r="4"/>
+    </svg>
+    <span>提示词工坊</span>
+  </div>
+  <div class="topmid" id="crumb"></div>
+  <div class="topright">
+    <button class="ico" id="btnSetting" title="设置">⚙</button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs">
+  <button data-tab="projects" class="on"><i>▤</i><span>项目</span></button>
+  <button data-tab="work"><i>✦</i><span>工作台</span></button>
+  <button data-tab="assets"><i>◫</i><span>资产库</span></button>
+  <button data-tab="templates"><i>⌘</i><span>模板</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <div class="ovtxt" id="ovtxt">正在调用模型…</div>
+  <div class="ovsub" id="ovsub">首次可能要 30–90 秒</div>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
